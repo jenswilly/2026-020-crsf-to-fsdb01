@@ -1,0 +1,36 @@
+(version 1)
+
+# Elecrow, regular 2-layer PCB, 1 oz copper, up to 1.6 mm thick.
+# Sources: Documentation/Elecrow_2-layer_PCB_eagle_rule.dru and
+# https://www.elecrow.com/download/quote/PCB_Specification_FAQ.pdf
+#
+# Where the two differ, the PDF values are used. The .dru's 12 mil drill and
+# 6 mil annular ring are the PDF's 0.3 mm and 0.15 mm rounded to mils.
+#
+# Track width, clearance and drill size have no rule here: Board Setup and the
+# Default netclass (0.2 mm / 0.2 mm / 0.3 mm) already meet Elecrow's limits, and
+# a custom clearance rule would replace the stricter netclass value.
+#
+# Not checked: solder mask dam between IC pads (at least 0.25 mm).
+
+(rule "Elecrow: copper to board edge"
+    (constraint edge_clearance (min 0.7mm)))
+
+(rule "Elecrow: hole to hole"
+    (constraint hole_to_hole (min 0.35mm)))
+
+(rule "Elecrow: annular ring"
+    (constraint annular_width (min 0.15mm)))
+
+# J3's shield slots were widened from 0.6 mm to meet this.
+(rule "Elecrow: slot width"
+    (condition "A.Type == 'Pad' && A.Hole_Size_X != A.Hole_Size_Y")
+    (constraint hole_size (min 0.8mm)))
+
+(rule "Elecrow: silkscreen text height"
+    (layer "?.Silkscreen")
+    (constraint text_height (min 0.8mm)))
+
+(rule "Elecrow: silkscreen text line width"
+    (layer "?.Silkscreen")
+    (constraint text_thickness (min 0.15mm)))
